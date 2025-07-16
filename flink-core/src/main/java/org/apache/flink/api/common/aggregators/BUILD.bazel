@@ -1,0 +1,21 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "aggregators",
+    srcs = [
+        "Aggregator.java",
+        "AggregatorRegistry.java",
+        "AggregatorWithName.java",
+        "ConvergenceCriterion.java",
+        "DoubleSumAggregator.java",
+        "DoubleZeroConvergence.java",
+        "LongSumAggregator.java",
+        "LongZeroConvergence.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-core/src/main/java/org/apache/flink/types"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/types",
+    ],
+)

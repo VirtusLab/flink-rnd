@@ -1,0 +1,15 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "traces",
+    srcs = [
+        "SimpleSpan.java",
+        "Span.java",
+        "SpanBuilder.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink",
+    ],
+)

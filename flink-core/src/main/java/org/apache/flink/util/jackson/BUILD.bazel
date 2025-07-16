@@ -1,0 +1,12 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "jackson",
+    srcs = ["JacksonMapperFactory.java"],
+    visibility = ["//:__subpackages__"],
+    exports = ["@maven//:org_apache_flink_flink_shaded_jackson"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "@maven//:org_apache_flink_flink_shaded_jackson",
+    ],
+)

@@ -1,0 +1,14 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "jmx",
+    srcs = [
+        "JMXServer.java",
+        "JMXService.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

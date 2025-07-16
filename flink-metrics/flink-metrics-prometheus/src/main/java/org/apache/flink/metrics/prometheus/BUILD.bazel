@@ -1,0 +1,27 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "prometheus",
+    srcs = [
+        "AbstractPrometheusReporter.java",
+        "PrometheusPushGatewayReporter.java",
+        "PrometheusPushGatewayReporterFactory.java",
+        "PrometheusPushGatewayReporterOptions.java",
+        "PrometheusReporter.java",
+        "PrometheusReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["@maven//:io_prometheus_simpleclient"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-annotations/src/main/java/org/apache/flink/annotation/docs",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/configuration/description",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:io_prometheus_simpleclient",
+        "@maven//:io_prometheus_simpleclient_httpserver",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

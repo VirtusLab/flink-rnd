@@ -1,0 +1,12 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "operators",
+    srcs = ["OutputTypeConfigurable.java"],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeinfo",
+    ],
+)

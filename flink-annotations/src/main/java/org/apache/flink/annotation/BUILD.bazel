@@ -1,0 +1,13 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "annotation",
+    srcs = [
+        "Experimental.java",
+        "Internal.java",
+        "Public.java",
+        "PublicEvolving.java",
+        "VisibleForTesting.java",
+    ],
+    visibility = ["//:__subpackages__"],
+)

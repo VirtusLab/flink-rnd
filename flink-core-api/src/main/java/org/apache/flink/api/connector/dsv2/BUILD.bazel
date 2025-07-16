@@ -1,0 +1,11 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "dsv2",
+    srcs = [
+        "Sink.java",
+        "Source.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = ["//flink-annotations/src/main/java/org/apache/flink/annotation"],
+)

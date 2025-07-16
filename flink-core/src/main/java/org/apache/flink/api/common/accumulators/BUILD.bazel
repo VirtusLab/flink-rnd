@@ -1,0 +1,31 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "accumulators",
+    srcs = [
+        "Accumulator.java",
+        "AccumulatorHelper.java",
+        "AverageAccumulator.java",
+        "DoubleCounter.java",
+        "DoubleMaximum.java",
+        "DoubleMinimum.java",
+        "Histogram.java",
+        "IntCounter.java",
+        "IntMaximum.java",
+        "IntMinimum.java",
+        "ListAccumulator.java",
+        "LongCounter.java",
+        "LongMaximum.java",
+        "LongMinimum.java",
+        "SerializedListAccumulator.java",
+        "SimpleAccumulator.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/core/memory",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

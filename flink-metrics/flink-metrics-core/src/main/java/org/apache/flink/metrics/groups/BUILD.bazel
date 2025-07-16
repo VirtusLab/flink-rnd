@@ -1,0 +1,23 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "groups",
+    srcs = [
+        "CacheMetricGroup.java",
+        "OperatorCoordinatorMetricGroup.java",
+        "OperatorIOMetricGroup.java",
+        "OperatorMetricGroup.java",
+        "SinkCommitterMetricGroup.java",
+        "SinkWriterMetricGroup.java",
+        "SourceReaderMetricGroup.java",
+        "SourceSplitMetricGroup.java",
+        "SplitEnumeratorMetricGroup.java",
+        "UnregisteredMetricsGroup.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+    ],
+)

@@ -1,0 +1,43 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "execution",
+    srcs = [
+        "CacheSupportedPipelineExecutor.java",
+        "CheckpointType.java",
+        "CheckpointingMode.java",
+        "DefaultExecutorServiceLoader.java",
+        "DefaultJobExecutionStatusEvent.java",
+        "DetachedJobExecutionResult.java",
+        "JobClient.java",
+        "JobExecutionStatusEvent.java",
+        "JobListener.java",
+        "JobStatusChangedEvent.java",
+        "JobStatusChangedListener.java",
+        "JobStatusChangedListenerFactory.java",
+        "JobStatusChangedListenerUtils.java",
+        "JobStatusHook.java",
+        "PipelineExecutor.java",
+        "PipelineExecutorFactory.java",
+        "PipelineExecutorServiceLoader.java",
+        "RecoveryClaimMode.java",
+        "SavepointFormatType.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/configuration/description",
+        "//flink-core/src/main/java/org/apache/flink/util",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/dag",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/configuration/description",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

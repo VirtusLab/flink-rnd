@@ -1,0 +1,21 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "failure",
+    srcs = [
+        "FailureEnricher.java",
+        "FailureEnricherFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/core/plugin",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+    ],
+)

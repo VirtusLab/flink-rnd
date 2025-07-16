@@ -1,0 +1,32 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "state",
+    srcs = [
+        "AggregatingState.java",
+        "AggregatingStateDeclaration.java",
+        "AppendingState.java",
+        "BroadcastState.java",
+        "BroadcastStateDeclaration.java",
+        "IllegalRedistributionModeException.java",
+        "ListState.java",
+        "ListStateDeclaration.java",
+        "MapState.java",
+        "MapStateDeclaration.java",
+        "MergingState.java",
+        "ReadOnlyBroadcastState.java",
+        "ReducingState.java",
+        "ReducingStateDeclaration.java",
+        "State.java",
+        "StateDeclaration.java",
+        "StateDeclarations.java",
+        "ValueState.java",
+        "ValueStateDeclaration.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core-api/src/main/java/org/apache/flink/api/common/functions",
+        "//flink-core-api/src/main/java/org/apache/flink/api/common/typeinfo",
+    ],
+)

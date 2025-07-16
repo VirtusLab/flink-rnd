@@ -1,0 +1,17 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "statsd",
+    srcs = [
+        "StatsDReporter.java",
+        "StatsDReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

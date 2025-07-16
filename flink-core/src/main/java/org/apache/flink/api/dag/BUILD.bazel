@@ -1,0 +1,28 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "dag",
+    srcs = [
+        "Pipeline.java",
+        "Transformation.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-core/src/main/java/org/apache/flink/api/common/attribute",
+        "//flink-core/src/main/java/org/apache/flink/api/common/operators",
+        "//flink-core/src/main/java/org/apache/flink/core/memory",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/common/attribute",
+        "//flink-core/src/main/java/org/apache/flink/api/common/functions",
+        "//flink-core/src/main/java/org/apache/flink/api/common/operators",
+        "//flink-core/src/main/java/org/apache/flink/api/common/operators/util",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeinfo",
+        "//flink-core/src/main/java/org/apache/flink/api/java/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/core/memory",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:com_google_code_findbugs_jsr305",
+    ],
+)

@@ -1,0 +1,42 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "typeinfo",
+    srcs = [
+        "AtomicType.java",
+        "BasicArrayTypeInfo.java",
+        "BasicTypeInfo.java",
+        "FractionalTypeInfo.java",
+        "IntegerTypeInfo.java",
+        "LocalTimeTypeInfo.java",
+        "NothingTypeInfo.java",
+        "NumericTypeInfo.java",
+        "PrimitiveArrayTypeInfo.java",
+        "SqlTimeTypeInfo.java",
+        "TypeHint.java",
+        "TypeInfo.java",
+        "TypeInfoFactory.java",
+        "TypeInformation.java",
+        "Types.java",
+        "VariantTypeInfo.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-core/src/main/java/org/apache/flink/types",
+        "//flink-core/src/main/java/org/apache/flink/types/variant",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core-api/src/main/java/org/apache/flink/api/java/tuple",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/common/functions",
+        "//flink-core/src/main/java/org/apache/flink/api/common/serialization",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils/base",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils/base/array",
+        "//flink-core/src/main/java/org/apache/flink/api/java/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/types",
+        "//flink-core/src/main/java/org/apache/flink/types/variant",
+        "//flink-core/src/main/java/org/apache/flink/util",
+    ],
+)

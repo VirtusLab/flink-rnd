@@ -1,0 +1,18 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "descriptor",
+    srcs = [
+        "BasicTypeDescriptorImpl.java",
+        "ListTypeDescriptorImpl.java",
+        "MapTypeDescriptorImpl.java",
+        "ValueTypeDescriptorImpl.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeinfo",
+        "//flink-core/src/main/java/org/apache/flink/api/java/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/types",
+    ],
+)

@@ -1,0 +1,27 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "plugin",
+    srcs = [
+        "DefaultPluginManager.java",
+        "DirectoryBasedPluginFinder.java",
+        "Plugin.java",
+        "PluginConfig.java",
+        "PluginDescriptor.java",
+        "PluginFinder.java",
+        "PluginLoader.java",
+        "PluginManager.java",
+        "PluginUtils.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/core/classloading",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-core/src/main/java/org/apache/flink/util/function",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:org_apache_flink_flink_shaded_guava",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

@@ -1,0 +1,36 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "sink2",
+    srcs = [
+        "Committer.java",
+        "CommitterInitContext.java",
+        "CommittingSinkWriter.java",
+        "InitContext.java",
+        "Sink.java",
+        "SinkWriter.java",
+        "StatefulSinkWriter.java",
+        "SupportsCommitter.java",
+        "SupportsWriterState.java",
+        "WriterInitContext.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/common/operators",
+        "//flink-core/src/main/java/org/apache/flink/api/common/serialization",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/groups",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/common/eventtime",
+        "//flink-core/src/main/java/org/apache/flink/api/common/operators",
+        "//flink-core/src/main/java/org/apache/flink/api/common/serialization",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/core/io",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/groups",
+    ],
+)

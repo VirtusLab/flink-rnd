@@ -1,0 +1,24 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "metrics",
+    srcs = [
+        "DropwizardHistogramStatistics.java",
+        "DropwizardHistogramWrapper.java",
+        "DropwizardMeterWrapper.java",
+        "FlinkCounterWrapper.java",
+        "FlinkGaugeWrapper.java",
+        "FlinkHistogramWrapper.java",
+        "FlinkMeterWrapper.java",
+        "HistogramStatisticsWrapper.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "@maven//:io_dropwizard_metrics_metrics_core",
+    ],
+    deps = [
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "@maven//:io_dropwizard_metrics_metrics_core",
+    ],
+)

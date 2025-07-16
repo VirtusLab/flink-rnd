@@ -1,0 +1,21 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "otel",
+    srcs = [
+        "OpenTelemetryEventReporter.java",
+        "OpenTelemetryEventReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/events/reporter"],
+    deps = [
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/events",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/events/reporter",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "//flink-metrics/flink-metrics-otel/src/main/java/org/apache/flink/metrics/otel",
+        "@maven//:io_opentelemetry_opentelemetry_api",
+        "@maven//:io_opentelemetry_opentelemetry_exporter_otlp",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_logs",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

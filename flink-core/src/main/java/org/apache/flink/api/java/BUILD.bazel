@@ -1,0 +1,16 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "java",
+    srcs = ["ClosureCleaner.java"],
+    visibility = ["//:__subpackages__"],
+    exports = ["@maven//:org_apache_flink_flink_shaded_asm_9"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:org_apache_commons_commons_lang3",
+        "@maven//:org_apache_flink_flink_shaded_asm_9",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

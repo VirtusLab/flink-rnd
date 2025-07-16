@@ -1,0 +1,17 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "slf4j",
+    srcs = [
+        "Slf4jTraceReporter.java",
+        "Slf4jTraceReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/traces/reporter"],
+    deps = [
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/traces",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/traces/reporter",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

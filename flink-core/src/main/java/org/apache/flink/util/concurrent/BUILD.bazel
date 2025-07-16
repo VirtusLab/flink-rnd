@@ -1,0 +1,31 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "concurrent",
+    srcs = [
+        "DirectExecutorService.java",
+        "ExecutorThreadFactory.java",
+        "Executors.java",
+        "ExponentialBackoffRetryStrategy.java",
+        "FixedRetryStrategy.java",
+        "FutureConsumerWithException.java",
+        "FutureUtils.java",
+        "IgnoreShutdownRejectedExecutionHandler.java",
+        "IncrementalDelayRetryStrategy.java",
+        "NeverCompleteFuture.java",
+        "RetryStrategy.java",
+        "ScheduledExecutor.java",
+        "ScheduledExecutorServiceAdapter.java",
+        "SeparateThreadExecutor.java",
+        "ThreadUtils.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common/time",
+        # "//flink-core/src/main/java/org/apache/flink/util",
+        # "//flink-core/src/main/java/org/apache/flink/util/function",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

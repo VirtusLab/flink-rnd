@@ -1,0 +1,28 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "function",
+    srcs = [
+        "BiConsumerWithException.java",
+        "BiFunctionWithException.java",
+        "CheckedSupplier.java",
+        "FunctionWithException.java",
+        "LongFunctionWithException.java",
+        "QuadConsumer.java",
+        "QuadFunction.java",
+        "RunnableWithException.java",
+        "SerializableFunction.java",
+        "SerializableSupplier.java",
+        "SerializableSupplierWithException.java",
+        "SupplierWithException.java",
+        "ThrowingConsumer.java",
+        "ThrowingExceptionUtils.java",
+        "ThrowingRunnable.java",
+        "TriConsumer.java",
+        "TriConsumerWithException.java",
+        "TriFunction.java",
+        "TriFunctionWithException.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = ["//flink-annotations/src/main/java/org/apache/flink/annotation"],
+)

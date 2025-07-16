@@ -1,0 +1,18 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "jmx",
+    srcs = [
+        "JMXReporter.java",
+        "JMXReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/management/jmx",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

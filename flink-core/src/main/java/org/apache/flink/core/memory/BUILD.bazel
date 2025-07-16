@@ -1,0 +1,33 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "memory",
+    srcs = [
+        "ByteArrayInputStreamWithPos.java",
+        "ByteArrayOutputStreamWithPos.java",
+        "DataInputDeserializer.java",
+        "DataInputView.java",
+        "DataInputViewStreamWrapper.java",
+        "DataOutputSerializer.java",
+        "DataOutputView.java",
+        "DataOutputViewStreamWrapper.java",
+        "ManagedMemoryUseCase.java",
+        "MemorySegment.java",
+        "MemorySegmentFactory.java",
+        "MemorySegmentInputStreamWithPos.java",
+        "MemorySegmentProvider.java",
+        "MemorySegmentSource.java",
+        "MemorySegmentWritable.java",
+        "MemoryUtils.java",
+        "SeekableDataInputView.java",
+        "SeekableDataOutputView.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

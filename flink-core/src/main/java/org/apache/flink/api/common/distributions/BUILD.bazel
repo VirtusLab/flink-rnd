@@ -1,0 +1,18 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "distributions",
+    srcs = [
+        "CommonRangeBoundaries.java",
+        "DataDistribution.java",
+        "RangeBoundaries.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-core/src/main/java/org/apache/flink/api/common/typeinfo"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeinfo",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/core/io",
+    ],
+)

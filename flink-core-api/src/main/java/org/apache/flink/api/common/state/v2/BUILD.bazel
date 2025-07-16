@@ -1,0 +1,23 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "v2",
+    srcs = [
+        "AggregatingState.java",
+        "AppendingState.java",
+        "ListState.java",
+        "MapState.java",
+        "MergingState.java",
+        "ReducingState.java",
+        "State.java",
+        "StateFuture.java",
+        "StateIterator.java",
+        "ValueState.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core-api/src/main/java/org/apache/flink/api/java/tuple",
+        "//flink-core-api/src/main/java/org/apache/flink/util/function",
+    ],
+)

@@ -1,0 +1,19 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "dsv2",
+    srcs = [
+        "DataStreamV2SinkUtils.java",
+        "DataStreamV2SourceUtils.java",
+        "FromDataSource.java",
+        "WrappedSink.java",
+        "WrappedSource.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/connector/sink2",
+        "//flink-core/src/main/java/org/apache/flink/api/connector/source",
+        "//flink-core/src/main/java/org/apache/flink/util",
+    ],
+)

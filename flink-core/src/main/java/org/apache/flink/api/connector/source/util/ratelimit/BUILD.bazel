@@ -1,0 +1,24 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "ratelimit",
+    srcs = [
+        "GatedRateLimiter.java",
+        "GuavaRateLimiter.java",
+        "NoOpRateLimiter.java",
+        "RateLimitedSourceReader.java",
+        "RateLimiter.java",
+        "RateLimiterStrategy.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-core/src/main/java/org/apache/flink/core/io"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/connector/source",
+        "//flink-core/src/main/java/org/apache/flink/core/io",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-core/src/main/java/org/apache/flink/util/concurrent",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:org_apache_flink_flink_shaded_guava",
+    ],
+)

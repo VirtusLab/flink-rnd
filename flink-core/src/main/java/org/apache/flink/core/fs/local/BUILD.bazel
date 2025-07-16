@@ -1,0 +1,26 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "local",
+    srcs = [
+        "LocalBlockLocation.java",
+        "LocalDataInputStream.java",
+        "LocalDataOutputStream.java",
+        "LocalFileStatus.java",
+        "LocalFileSystem.java",
+        "LocalFileSystemFactory.java",
+        "LocalRecoverable.java",
+        "LocalRecoverableFsDataOutputStream.java",
+        "LocalRecoverableSerializer.java",
+        "LocalRecoverableWriter.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-core/src/main/java/org/apache/flink/core/fs"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/core/fs",
+        "//flink-core/src/main/java/org/apache/flink/core/io",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:com_google_code_findbugs_jsr305",
+    ],
+)

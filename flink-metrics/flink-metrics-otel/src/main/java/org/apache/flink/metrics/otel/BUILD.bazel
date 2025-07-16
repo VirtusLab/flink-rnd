@@ -1,0 +1,36 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "otel",
+    srcs = [
+        "MetricMetadata.java",
+        "OpenTelemetryMetricAdapter.java",
+        "OpenTelemetryMetricReporter.java",
+        "OpenTelemetryMetricReporterFactory.java",
+        "OpenTelemetryReporterBase.java",
+        "OpenTelemetryReporterOptions.java",
+        "VariableNameUtil.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_common",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_metrics",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-annotations/src/main/java/org/apache/flink/annotation/docs",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/configuration/description",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:io_opentelemetry_opentelemetry_api",
+        "@maven//:io_opentelemetry_opentelemetry_exporter_otlp",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_common",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_metrics",
+        "@maven//:io_opentelemetry_opentelemetry_semconv",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

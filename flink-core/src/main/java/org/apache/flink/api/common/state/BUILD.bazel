@@ -1,0 +1,33 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "state",
+    srcs = [
+        "AggregatingStateDescriptor.java",
+        "CheckpointListener.java",
+        "InternalCheckpointListener.java",
+        "KeyedStateStore.java",
+        "ListStateDescriptor.java",
+        "MapStateDescriptor.java",
+        "OperatorStateStore.java",
+        "ReducingStateDescriptor.java",
+        "StateDescriptor.java",
+        "StateTtlConfig.java",
+        "ValueStateDescriptor.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/common/functions",
+        "//flink-core/src/main/java/org/apache/flink/api/common/state/v2",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeinfo",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils/base",
+        "//flink-core/src/main/java/org/apache/flink/api/java/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/core/memory",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

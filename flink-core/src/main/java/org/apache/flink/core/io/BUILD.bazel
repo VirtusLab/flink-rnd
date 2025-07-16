@@ -1,0 +1,30 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "io",
+    srcs = [
+        "GenericInputSplit.java",
+        "IOReadableWritable.java",
+        "InputSplit.java",
+        "InputSplitAssigner.java",
+        "InputSplitSource.java",
+        "InputStatus.java",
+        "LocatableInputSplit.java",
+        "PostVersionedIOReadableWritable.java",
+        "SimpleVersionedSerialization.java",
+        "SimpleVersionedSerializer.java",
+        "SimpleVersionedSerializerAdapter.java",
+        "SimpleVersionedSerializerTypeSerializerProxy.java",
+        "VersionMismatchException.java",
+        "Versioned.java",
+        "VersionedIOReadableWritable.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/core/memory",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-core/src/main/java/org/apache/flink/util/function",
+    ],
+)

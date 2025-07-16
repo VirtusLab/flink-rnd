@@ -1,0 +1,22 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "description",
+    srcs = [
+        "BlockElement.java",
+        "Description.java",
+        "DescriptionElement.java",
+        "Formatter.java",
+        "HtmlFormatter.java",
+        "InlineElement.java",
+        "LineBreakElement.java",
+        "LinkElement.java",
+        "ListElement.java",
+        "TextElement.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "@maven//:org_apache_flink_flink_shaded_guava",
+    ],
+)

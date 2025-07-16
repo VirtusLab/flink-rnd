@@ -1,0 +1,34 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "datadog",
+    srcs = [
+        "Clock.java",
+        "DCounter.java",
+        "DGauge.java",
+        "DHistogram.java",
+        "DMeter.java",
+        "DMetric.java",
+        "DSeries.java",
+        "DataCenter.java",
+        "DatadogHttpClient.java",
+        "DatadogHttpReporter.java",
+        "DatadogHttpReporterFactory.java",
+        "MetricMetaData.java",
+        "MetricType.java",
+        "StaticDMetric.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:com_squareup_okhttp3_okhttp",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:com_squareup_okhttp3_okhttp",
+        "@maven//:org_apache_flink_flink_shaded_jackson",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

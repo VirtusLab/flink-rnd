@@ -1,0 +1,17 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "reporter",
+    srcs = [
+        "AbstractReporter.java",
+        "MetricReporter.java",
+        "MetricReporterFactory.java",
+        "Scheduled.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

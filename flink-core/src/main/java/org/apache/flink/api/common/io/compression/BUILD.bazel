@@ -1,0 +1,19 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "compression",
+    srcs = [
+        "Bzip2InputStreamFactory.java",
+        "DeflateInflaterInputStreamFactory.java",
+        "GzipInflaterInputStreamFactory.java",
+        "InflaterInputStreamFactory.java",
+        "XZInputStreamFactory.java",
+        "ZStandardInputStreamFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["@maven//:org_apache_commons_commons_compress"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "@maven//:org_apache_commons_commons_compress",
+    ],
+)

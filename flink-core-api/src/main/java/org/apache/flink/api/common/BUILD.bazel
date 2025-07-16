@@ -1,0 +1,16 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "common",
+    srcs = [
+        "RuntimeExecutionMode.java",
+        "SlotSharingGroup.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-core/src/main/java/org/apache/flink/configuration"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "@maven//:com_google_code_findbugs_jsr305",
+    ],
+)

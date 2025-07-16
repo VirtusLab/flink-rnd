@@ -1,0 +1,41 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "eventtime",
+    srcs = [
+        "AscendingTimestampsWatermarks.java",
+        "BoundedOutOfOrdernessWatermarks.java",
+        "CombinedWatermarkStatus.java",
+        "IndexedCombinedWatermarkStatus.java",
+        "IngestionTimeAssigner.java",
+        "NoWatermarksGenerator.java",
+        "RecordTimestampAssigner.java",
+        "SerializableTimestampAssigner.java",
+        "TimestampAssigner.java",
+        "TimestampAssignerSupplier.java",
+        "Watermark.java",
+        "WatermarkAlignmentParams.java",
+        "WatermarkGenerator.java",
+        "WatermarkGeneratorSupplier.java",
+        "WatermarkOutput.java",
+        "WatermarkOutputMultiplexer.java",
+        "WatermarkStrategy.java",
+        "WatermarkStrategyWithIdleness.java",
+        "WatermarkStrategyWithTimestampAssigner.java",
+        "WatermarksWithIdleness.java",
+        "WatermarksWithWatermarkAlignment.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-core/src/main/java/org/apache/flink/util/clock",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/java",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-core/src/main/java/org/apache/flink/util/clock",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+    ],
+)

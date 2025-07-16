@@ -1,0 +1,32 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "influxdb",
+    srcs = [
+        "AbstractReporter.java",
+        "InfluxdbReporter.java",
+        "InfluxdbReporterFactory.java",
+        "InfluxdbReporterOptions.java",
+        "MeasurementInfo.java",
+        "MeasurementInfoProvider.java",
+        "MetricInfoProvider.java",
+        "MetricMapper.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:org_influxdb_influxdb_java",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-annotations/src/main/java/org/apache/flink/annotation/docs",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics/reporter",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:com_squareup_okhttp3_okhttp",
+        "@maven//:org_influxdb_influxdb_java",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

@@ -1,0 +1,34 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "array",
+    srcs = [
+        "BooleanPrimitiveArrayComparator.java",
+        "BooleanPrimitiveArraySerializer.java",
+        "BytePrimitiveArrayComparator.java",
+        "BytePrimitiveArraySerializer.java",
+        "CharPrimitiveArrayComparator.java",
+        "CharPrimitiveArraySerializer.java",
+        "DoublePrimitiveArrayComparator.java",
+        "DoublePrimitiveArraySerializer.java",
+        "FloatPrimitiveArrayComparator.java",
+        "FloatPrimitiveArraySerializer.java",
+        "IntPrimitiveArrayComparator.java",
+        "IntPrimitiveArraySerializer.java",
+        "LongPrimitiveArrayComparator.java",
+        "LongPrimitiveArraySerializer.java",
+        "PrimitiveArrayComparator.java",
+        "ShortPrimitiveArrayComparator.java",
+        "ShortPrimitiveArraySerializer.java",
+        "StringArraySerializer.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-core/src/main/java/org/apache/flink/api/common/typeutils"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils/base",
+        "//flink-core/src/main/java/org/apache/flink/core/memory",
+        "//flink-core/src/main/java/org/apache/flink/types",
+    ],
+)

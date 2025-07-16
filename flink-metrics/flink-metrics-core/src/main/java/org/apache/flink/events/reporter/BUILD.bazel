@@ -1,0 +1,15 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "reporter",
+    srcs = [
+        "EventReporter.java",
+        "EventReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/events",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/metrics",
+    ],
+)

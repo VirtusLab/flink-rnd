@@ -1,0 +1,24 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "watermark",
+    srcs = [
+        "BoolWatermark.java",
+        "BoolWatermarkDeclaration.java",
+        "LongWatermark.java",
+        "LongWatermarkDeclaration.java",
+        "Watermark.java",
+        "WatermarkCombinationFunction.java",
+        "WatermarkCombinationPolicy.java",
+        "WatermarkDeclaration.java",
+        "WatermarkDeclarations.java",
+        "WatermarkHandlingResult.java",
+        "WatermarkHandlingStrategy.java",
+        "WatermarkManager.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core-api/src/main/java/org/apache/flink/api/common/functions",
+    ],
+)

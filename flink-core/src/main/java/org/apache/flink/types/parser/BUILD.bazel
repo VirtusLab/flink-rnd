@@ -1,0 +1,36 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "parser",
+    srcs = [
+        "BigDecParser.java",
+        "BigIntParser.java",
+        "BooleanParser.java",
+        "BooleanValueParser.java",
+        "ByteParser.java",
+        "ByteValueParser.java",
+        "DoubleParser.java",
+        "DoubleValueParser.java",
+        "FieldParser.java",
+        "FloatParser.java",
+        "FloatValueParser.java",
+        "IntParser.java",
+        "IntValueParser.java",
+        "LongParser.java",
+        "LongValueParser.java",
+        "ShortParser.java",
+        "ShortValueParser.java",
+        "SqlDateParser.java",
+        "SqlTimeParser.java",
+        "SqlTimestampParser.java",
+        "StringParser.java",
+        "StringValueParser.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-core/src/main/java/org/apache/flink/types"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/configuration",
+        "//flink-core/src/main/java/org/apache/flink/types",
+    ],
+)

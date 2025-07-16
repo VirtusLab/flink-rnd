@@ -1,0 +1,29 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "metrics",
+    srcs = [
+        "CharacterFilter.java",
+        "Counter.java",
+        "Gauge.java",
+        "Histogram.java",
+        "HistogramStatistics.java",
+        "LogicalScopeProvider.java",
+        "Meter.java",
+        "MeterView.java",
+        "Metric.java",
+        "MetricConfig.java",
+        "MetricGroup.java",
+        "MetricType.java",
+        "Reporter.java",
+        "SimpleCounter.java",
+        "ThreadSafeSimpleCounter.java",
+        "View.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/events",
+        "//flink-metrics/flink-metrics-core/src/main/java/org/apache/flink/traces",
+    ],
+)

@@ -1,0 +1,30 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "util",
+    srcs = [
+        "FieldList.java",
+        "FieldSet.java",
+        "JoinHashMap.java",
+        "ListKeyGroupedIterator.java",
+        "OperatorValidationUtils.java",
+        "SlotSharingGroupUtils.java",
+        "TupleUnwrappingIterator.java",
+        "TypeComparable.java",
+        "UserCodeClassWrapper.java",
+        "UserCodeObjectWrapper.java",
+        "UserCodeWrapper.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-core/src/main/java/org/apache/flink/api/common/operators"],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core-api/src/main/java/org/apache/flink/api/java/tuple",
+        "//flink-core/src/main/java/org/apache/flink/api/common",
+        "//flink-core/src/main/java/org/apache/flink/api/common/operators",
+        "//flink-core/src/main/java/org/apache/flink/api/common/resources",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/util",
+        "@maven//:commons_collections_commons_collections",
+    ],
+)

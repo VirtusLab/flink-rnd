@@ -1,0 +1,21 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+java_library(
+    name = "lib",
+    srcs = ["NumberSequenceSource.java"],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-core/src/main/java/org/apache/flink/api/connector/source",
+        "//flink-core/src/main/java/org/apache/flink/util",
+    ],
+    deps = [
+        "//flink-annotations/src/main/java/org/apache/flink/annotation",
+        "//flink-core/src/main/java/org/apache/flink/api/common/typeinfo",
+        "//flink-core/src/main/java/org/apache/flink/api/connector/source",
+        "//flink-core/src/main/java/org/apache/flink/api/connector/source/lib/util",
+        "//flink-core/src/main/java/org/apache/flink/api/java/typeutils",
+        "//flink-core/src/main/java/org/apache/flink/core/io",
+        "//flink-core/src/main/java/org/apache/flink/core/memory",
+        "//flink-core/src/main/java/org/apache/flink/util",
+    ],
+)

@@ -1,0 +1,46 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:resolve java org.apache.flink.configuration.description //flink-core
+# gazelle:resolve java org.apache.flink.configuration //flink-core
+# gazelle:resolve java org.apache.flink.util //flink-core
+# gazelle:resolve java org.apache.flink.annotation //flink-annotations
+# gazelle:resolve java org.apache.flink.annotation.docs //flink-annotations
+# gazelle:resolve java javax.annotation @maven//:com_google_code_findbugs_jsr305
+# gazelle:java_module_granularity module
+java_library(
+    name = "flink-metrics-otel",
+    srcs = [
+        "src/main/java/org/apache/flink/events/otel/OpenTelemetryEventReporter.java",
+        "src/main/java/org/apache/flink/events/otel/OpenTelemetryEventReporterFactory.java",
+        "src/main/java/org/apache/flink/metrics/otel/MetricMetadata.java",
+        "src/main/java/org/apache/flink/metrics/otel/OpenTelemetryMetricAdapter.java",
+        "src/main/java/org/apache/flink/metrics/otel/OpenTelemetryMetricReporter.java",
+        "src/main/java/org/apache/flink/metrics/otel/OpenTelemetryMetricReporterFactory.java",
+        "src/main/java/org/apache/flink/metrics/otel/OpenTelemetryReporterBase.java",
+        "src/main/java/org/apache/flink/metrics/otel/OpenTelemetryReporterOptions.java",
+        "src/main/java/org/apache/flink/metrics/otel/VariableNameUtil.java",
+        "src/main/java/org/apache/flink/traces/otel/OpenTelemetryTraceReporter.java",
+        "src/main/java/org/apache/flink/traces/otel/OpenTelemetryTraceReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_common",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_metrics",
+    ],
+    deps = [
+        "//flink-annotations",
+        "//flink-core",
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:io_opentelemetry_opentelemetry_api",
+        "@maven//:io_opentelemetry_opentelemetry_context",
+        "@maven//:io_opentelemetry_opentelemetry_exporter_otlp",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_common",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_logs",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_metrics",
+        "@maven//:io_opentelemetry_opentelemetry_sdk_trace",
+        "@maven//:io_opentelemetry_opentelemetry_semconv",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

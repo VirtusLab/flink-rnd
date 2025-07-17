@@ -1,0 +1,23 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:java_module_granularity module
+# gazelle:resolve java org.apache.flink.annotation //flink-annotations
+# gazelle:resolve java org.apache.flink.annotation.docs //flink-annotations
+java_library(
+    name = "flink-metrics-slf4j",
+    srcs = [
+        "src/main/java/org/apache/flink/events/slf4j/Slf4jEventReporter.java",
+        "src/main/java/org/apache/flink/events/slf4j/Slf4jEventReporterFactory.java",
+        "src/main/java/org/apache/flink/metrics/slf4j/Slf4jReporter.java",
+        "src/main/java/org/apache/flink/metrics/slf4j/Slf4jReporterFactory.java",
+        "src/main/java/org/apache/flink/traces/slf4j/Slf4jTraceReporter.java",
+        "src/main/java/org/apache/flink/traces/slf4j/Slf4jTraceReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-metrics/flink-metrics-core"],
+    deps = [
+        "//flink-annotations",
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

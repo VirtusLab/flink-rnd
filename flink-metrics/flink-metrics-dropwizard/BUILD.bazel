@@ -1,0 +1,30 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:resolve java org.apache.flink.annotation //flink-annotations
+# gazelle:resolve java org.apache.flink.annotation.docs //flink-annotations
+# gazelle:java_module_granularity module
+java_library(
+    name = "flink-metrics-dropwizard",
+    srcs = [
+        "src/main/java/org/apache/flink/dropwizard/ScheduledDropwizardReporter.java",
+        "src/main/java/org/apache/flink/dropwizard/metrics/DropwizardHistogramStatistics.java",
+        "src/main/java/org/apache/flink/dropwizard/metrics/DropwizardHistogramWrapper.java",
+        "src/main/java/org/apache/flink/dropwizard/metrics/DropwizardMeterWrapper.java",
+        "src/main/java/org/apache/flink/dropwizard/metrics/FlinkCounterWrapper.java",
+        "src/main/java/org/apache/flink/dropwizard/metrics/FlinkGaugeWrapper.java",
+        "src/main/java/org/apache/flink/dropwizard/metrics/FlinkHistogramWrapper.java",
+        "src/main/java/org/apache/flink/dropwizard/metrics/FlinkMeterWrapper.java",
+        "src/main/java/org/apache/flink/dropwizard/metrics/HistogramStatisticsWrapper.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:io_dropwizard_metrics_metrics_core",
+    ],
+    deps = [
+        "//flink-annotations",
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:io_dropwizard_metrics_metrics_core",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

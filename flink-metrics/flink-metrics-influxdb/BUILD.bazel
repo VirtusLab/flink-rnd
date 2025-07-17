@@ -1,0 +1,36 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:resolve java org.apache.flink.configuration.description //flink-core
+# gazelle:resolve java org.apache.flink.configuration //flink-core
+# gazelle:resolve java org.apache.flink.util //flink-core
+# gazelle:resolve java org.apache.flink.annotation //flink-annotations
+# gazelle:resolve java org.apache.flink.annotation.docs //flink-annotations
+# gazelle:resolve java javax.annotation @maven//:com_google_code_findbugs_jsr305
+# gazelle:java_module_granularity module
+java_library(
+    name = "flink-metrics-influxdb",
+    srcs = [
+        "src/main/java/org/apache/flink/metrics/influxdb/AbstractReporter.java",
+        "src/main/java/org/apache/flink/metrics/influxdb/InfluxdbReporter.java",
+        "src/main/java/org/apache/flink/metrics/influxdb/InfluxdbReporterFactory.java",
+        "src/main/java/org/apache/flink/metrics/influxdb/InfluxdbReporterOptions.java",
+        "src/main/java/org/apache/flink/metrics/influxdb/MeasurementInfo.java",
+        "src/main/java/org/apache/flink/metrics/influxdb/MeasurementInfoProvider.java",
+        "src/main/java/org/apache/flink/metrics/influxdb/MetricInfoProvider.java",
+        "src/main/java/org/apache/flink/metrics/influxdb/MetricMapper.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:org_influxdb_influxdb_java",
+    ],
+    deps = [
+        "//flink-annotations",
+        "//flink-core",
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:com_squareup_okhttp3_okhttp",
+        "@maven//:org_influxdb_influxdb_java",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

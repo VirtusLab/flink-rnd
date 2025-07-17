@@ -1,0 +1,76 @@
+load("@bazel_gazelle//:def.bzl", "DEFAULT_LANGUAGES", "gazelle", "gazelle_binary")
+
+#8:18AM ERR external/contrib_rules_jvm+/java/gazelle/resolve.go:211 > resolveSinglePackage found MULTIPLE results in rule index pkg=org.apache.flink.api.common targets=["//flink-core","//flink-core-api"]
+
+# 1:58PM WRN external/contrib_rules_jvm+/java/gazelle/resolve.go:292 > Unable to find package for import in any dependency from rule=//flink-core/src/main/java/org/apache/flink/api/common/io/ratelimiting package=org.apache.flink.shaded.guava33.com.google.common.util.concurrent
+
+# [kczulko@workstation:~/Projects/virtuslab/flink-rnd]$ bazel build //flink-core/...
+# ERROR: /home/kczulko/Projects/virtuslab/flink-rnd/flink-core/src/main/java/org/apache/flink/util/BUILD.bazel:3:13: in java_library rule //flink-core/src/main/java/org/apache/flink/util:util: cycle in dependency graph:
+#     //flink-core/src/main/java/org/apache/flink/api/common/accumulators:accumulators (a807b43c07fd2ad95f991746772b57f35d2bcb822e73c58dd9594bd80ce4ee6c)
+#     //flink-core/src/main/java/org/apache/flink/api/common/accumulators:accumulators (3723722276aac1314320ca9a9fb2a278d80e4eb3b422da8939e984231a537159)
+# .-> //flink-core/src/main/java/org/apache/flink/util:util (3723722276aac1314320ca9a9fb2a278d80e4eb3b422da8939e984231a537159)
+# |   //flink-core/src/main/java/org/apache/flink/util/concurrent:concurrent (3723722276aac1314320ca9a9fb2a278d80e4eb3b422da8939e984231a537159)
+# `-- //flink-core/src/main/java/org/apache/flink/util:util (3723722276aac1314320ca9a9fb2a278d80e4eb3b422da8939e984231a537159)
+# ERROR: Analysis of target '//flink-core/src/main/java/org/apache/flink/api/common/accumulators:accumulators' failed; build aborted
+
+# gazelle:exclude flink-architecture-tests/**
+# gazelle:exclude flink-clients/**
+# gazelle:exclude flink-connectors/**
+# gazelle:exclude flink-container/**
+
+# gazelle:exclude flink-datastream/**
+# gazelle:exclude flink-datastream-api/**
+# gazelle:exclude flink-dist/**
+# gazelle:exclude flink-dist-scala/**
+# gazelle:exclude flink-docs/**
+# gazelle:exclude flink-dstl/**
+# gazelle:exclude flink-end-to-end-tests/**
+# gazelle:exclude flink-examples/**
+# gazelle:exclude flink-external-resources/**
+# gazelle:exclude flink-filesystems/**
+# gazelle:exclude flink-formats/**
+# gazelle:exclude flink-fs-tests/**
+# gazelle:exclude flink-kubernetes/**
+# gazelle:exclude flink-libraries/**
+# gazelle:exclude flink-models/**
+# gazelle:exclude flink-python/**
+# gazelle:exclude flink-queryable-state/**
+# gazelle:exclude flink-quickstart/**
+# gazelle:exclude flink-rpc/**
+# gazelle:exclude flink-runtime/**
+# gazelle:exclude flink-runtime-web/**
+# gazelle:exclude flink-state-backends/**
+# gazelle:exclude flink-streaming-java/**
+# gazelle:exclude flink-table/**
+# gazelle:exclude flink-tests/**
+# gazelle:exclude flink-tests-java17/**
+# gazelle:exclude flink-test-utils-parent/**
+# gazelle:exclude flink-walkthroughs/**
+# gazelle:exclude flink-yarn/**
+# gazelle:exclude flink-yarn-tests/**
+# gazelle:exclude tools/**
+
+# TESTS ARE EXCLUDED
+# gazelle:exclude flink-metrics/**/test/**
+# gazelle:exclude flink-core/**/test/**
+# gazelle:exclude flink-core-api/**/test/**
+
+# THOSE ARE DONE:
+
+# gazelle:exclude flink-core/**
+# gazelle:exclude flink-metrics/**
+# gazelle:exclude flink-annotations/**
+# gazelle:exclude flink-core-api/**
+gazelle(
+    # gazelle:resolve java javax.annotation @maven//:com_google_code_findbugs_jsr305
+    # gazelle:resolve java io.prometheus.client.exporter @maven//:io_prometheus_simpleclient_httpserver
+    name = "gazelle",
+    gazelle = ":gazelle_bin",
+)
+
+gazelle_binary(
+    name = "gazelle_bin",
+    languages = DEFAULT_LANGUAGES + [
+        "@contrib_rules_jvm//java/gazelle",
+    ],
+)

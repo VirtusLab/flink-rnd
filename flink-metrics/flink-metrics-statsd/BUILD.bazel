@@ -1,0 +1,20 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:java_module_granularity module
+# gazelle:resolve java org.apache.flink.annotation //flink-annotations
+# gazelle:resolve java org.apache.flink.annotation.docs //flink-annotations
+
+java_library(
+    name = "flink-metrics-statsd",
+    srcs = [
+        "src/main/java/org/apache/flink/metrics/statsd/StatsDReporter.java",
+        "src/main/java/org/apache/flink/metrics/statsd/StatsDReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["//flink-metrics/flink-metrics-core"],
+    deps = [
+        "//flink-annotations",
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

@@ -1,0 +1,36 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:java_module_granularity module
+# gazelle:resolve java org.apache.flink.annotation //flink-annotations
+# gazelle:resolve java org.apache.flink.annotation.docs //flink-annotations
+java_library(
+    name = "flink-metrics-datadog",
+    srcs = [
+        "src/main/java/org/apache/flink/metrics/datadog/Clock.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DCounter.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DGauge.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DHistogram.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DMeter.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DMetric.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DSeries.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DataCenter.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DatadogHttpClient.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DatadogHttpReporter.java",
+        "src/main/java/org/apache/flink/metrics/datadog/DatadogHttpReporterFactory.java",
+        "src/main/java/org/apache/flink/metrics/datadog/MetricMetaData.java",
+        "src/main/java/org/apache/flink/metrics/datadog/MetricType.java",
+        "src/main/java/org/apache/flink/metrics/datadog/StaticDMetric.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:com_squareup_okhttp3_okhttp",
+    ],
+    deps = [
+        "//flink-annotations",
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:com_squareup_okhttp3_okhttp",
+        "@maven//:org_apache_flink_flink_shaded_jackson",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

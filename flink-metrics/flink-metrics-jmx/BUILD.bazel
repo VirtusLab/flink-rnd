@@ -1,0 +1,21 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:resolve java org.apache.flink.configuration //flink-core
+# gazelle:resolve java org.apache.flink.management.jmx //flink-core
+# gazelle:resolve java javax.annotation @maven//:com_google_code_findbugs_jsr305
+# gazelle:java_module_granularity module
+
+java_library(
+    name = "flink-metrics-jmx",
+    srcs = [
+        "src/main/java/org/apache/flink/metrics/jmx/JMXReporter.java",
+        "src/main/java/org/apache/flink/metrics/jmx/JMXReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-core",
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:com_google_code_findbugs_jsr305",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

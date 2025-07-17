@@ -1,0 +1,5 @@
+build --javacopt=-Xep:EqualsHashCode:OFF
+build --javacopt=-Xep:GuardedBy:OFF
+build --javacopt=-Xep:ComparableType:OFF
+build --javacopt=-Xep:GetClassOnClass:OFF
+build --javacopt=-Xep:DoubleBraceInitialization:OFF

@@ -1,0 +1,20 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:java_module_granularity module
+
+java_library(
+    name = "flink-annotations",
+    srcs = [
+        "src/main/java/org/apache/flink/FlinkVersion.java",
+        "src/main/java/org/apache/flink/annotation/Experimental.java",
+        "src/main/java/org/apache/flink/annotation/Internal.java",
+        "src/main/java/org/apache/flink/annotation/Public.java",
+        "src/main/java/org/apache/flink/annotation/PublicEvolving.java",
+        "src/main/java/org/apache/flink/annotation/VisibleForTesting.java",
+        "src/main/java/org/apache/flink/annotation/docs/ConfigGroup.java",
+        "src/main/java/org/apache/flink/annotation/docs/ConfigGroups.java",
+        "src/main/java/org/apache/flink/annotation/docs/Documentation.java",
+        "src/main/java/org/apache/flink/annotation/docs/FlinkJsonSchema.java",
+    ],
+    visibility = ["//:__subpackages__"],
+)

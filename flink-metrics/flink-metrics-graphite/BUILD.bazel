@@ -1,0 +1,24 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:java_module_granularity module
+# gazelle:resolve java org.apache.flink.annotation //flink-annotations
+# gazelle:resolve java org.apache.flink.annotation.docs //flink-annotations
+java_library(
+    name = "flink-metrics-graphite",
+    srcs = [
+        "src/main/java/org/apache/flink/metrics/graphite/GraphiteReporter.java",
+        "src/main/java/org/apache/flink/metrics/graphite/GraphiteReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = [
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:io_dropwizard_metrics_metrics_core",
+    ],
+    deps = [
+        "//flink-annotations",
+        "//flink-metrics/flink-metrics-core",
+        "//flink-metrics/flink-metrics-dropwizard",
+        "@maven//:io_dropwizard_metrics_metrics_core",
+        "@maven//:io_dropwizard_metrics_metrics_graphite",
+    ],
+)

@@ -1,0 +1,31 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:resolve java org.apache.flink.annotation //flink-annotations
+# gazelle:resolve java org.apache.flink.annotation.docs //flink-annotations
+# gazelle:resolve java org.apache.flink.configuration.description //flink-core
+# gazelle:resolve java org.apache.flink.configuration //flink-core
+# gazelle:resolve java org.apache.flink.util //flink-core
+# gazelle:resolve java io.prometheus.client.exporter @maven//:io_prometheus_simpleclient_httpserver
+# gazelle:java_module_granularity module
+java_library(
+    name = "flink-metrics-prometheus",
+    srcs = [
+        "src/main/java/org/apache/flink/metrics/prometheus/AbstractPrometheusReporter.java",
+        "src/main/java/org/apache/flink/metrics/prometheus/PrometheusPushGatewayReporter.java",
+        "src/main/java/org/apache/flink/metrics/prometheus/PrometheusPushGatewayReporterFactory.java",
+        "src/main/java/org/apache/flink/metrics/prometheus/PrometheusPushGatewayReporterOptions.java",
+        "src/main/java/org/apache/flink/metrics/prometheus/PrometheusReporter.java",
+        "src/main/java/org/apache/flink/metrics/prometheus/PrometheusReporterFactory.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["@maven//:io_prometheus_simpleclient"],
+    deps = [
+        "//flink-annotations",
+        "//flink-core",
+        "//flink-metrics/flink-metrics-core",
+        "@maven//:io_prometheus_simpleclient",
+        "@maven//:io_prometheus_simpleclient_httpserver",
+        "@maven//:io_prometheus_simpleclient_pushgateway",  # keep
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

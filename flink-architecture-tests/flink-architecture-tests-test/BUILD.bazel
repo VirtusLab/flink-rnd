@@ -1,0 +1,21 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:java_module_granularity module
+# gazelle:resolve java org.apache.flink.architecture.common //flink-architecture-tests/flink-architecture-tests-base
+
+java_library(
+    name = "flink-architecture-tests-test",
+    srcs = [
+        "src/main/java/org/apache/flink/architecture/TestCodeArchitectureTestBase.java",
+        "src/main/java/org/apache/flink/architecture/rules/BanJunit4Rules.java",
+        "src/main/java/org/apache/flink/architecture/rules/ITCaseRules.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//flink-architecture-tests/flink-architecture-tests-base",
+        "@maven//:com_tngtech_archunit_archunit",
+        "@maven//:com_tngtech_archunit_archunit_junit5_api",
+        "@maven//:junit_junit",
+        "@maven//:org_junit_jupiter_junit_jupiter_api",
+    ],
+)

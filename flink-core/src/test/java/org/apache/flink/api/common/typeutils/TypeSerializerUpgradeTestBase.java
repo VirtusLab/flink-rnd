@@ -488,7 +488,7 @@ public abstract class TypeSerializerUpgradeTestBase<PreviousElementT, UpgradedEl
     private String getTestResourceDirectory(
             TestSpecification<PreviousElementT, UpgradedElementT> testSpecification) {
         return System.getProperty("user.dir")
-                + "/src/test/resources/"
+                + "/flink-core/src/test/resources/"
                 + testSpecification.name
                 + "-"
                 + testSpecification.flinkVersion;

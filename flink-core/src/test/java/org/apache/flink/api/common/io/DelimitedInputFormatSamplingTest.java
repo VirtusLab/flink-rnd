@@ -100,7 +100,7 @@ class DelimitedInputFormatSamplingTest {
     // ========================================================================
 
     @Test
-    void testNumSamplesOneFile() throws IOException {
+    void testNumSamplesOneFile() throws IOException, InterruptedException {
         final String tempFile = TestFileUtils.createTempFile(TEST_DATA1);
         final Configuration conf = new Configuration();
 

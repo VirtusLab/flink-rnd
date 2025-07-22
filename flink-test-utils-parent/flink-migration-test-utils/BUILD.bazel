@@ -1,0 +1,23 @@
+load("@rules_java//java:defs.bzl", "java_library")
+
+# gazelle:java_module_granularity module
+# gazelle:java_extension disabled
+
+# This was created manually because gazelle java was putting java_test_suite instead of java_library here
+java_library(
+    name = "flink-migration-test-utils",
+    srcs = [
+        "src/main/java/org/apache/flink/test/migration/MigrationTestsSnapshotGenerator.java",
+        "src/main/java/org/apache/flink/test/migration/PublishedVersionUtils.java",
+        "src/main/java/org/apache/flink/test/migration/SnapshotGeneratorUtils.java",
+        "src/main/java/org/apache/flink/test/util/MigrationTest.java",
+    ],
+    deps = [
+        "//flink-annotations",
+        "//flink-test-utils-parent/flink-test-utils-junit",
+        "@maven//:commons_cli_commons_cli",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+    resources = glob(["src/main/resources/**/*"]), # keep
+    visibility = ["//:__subpackages__"],
+)

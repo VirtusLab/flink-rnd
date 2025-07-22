@@ -1,3 +1,4 @@
+load("@contrib_rules_jvm//java:defs.bzl", "java_test_suite")
 load("@rules_java//java:defs.bzl", "java_library")
 
 # gazelle:java_module_granularity module
@@ -9,6 +10,8 @@ load("@rules_java//java:defs.bzl", "java_library")
 # gazelle:resolve java org.apache.flink.metrics //flink-metrics/flink-metrics-core
 # gazelle:resolve java org.apache.flink.metrics.groups //flink-metrics/flink-metrics-core
 # gazelle:resolve java org.apache.flink.api.common.watermark //flink-core-api
+# gazelle:resolve java org.apache.flink.core.testutils //flink-test-utils-parent/flink-test-utils-junit
+# gazelle:resolve java org.apache.flink.testutils.junit.extensions.parameterized //flink-test-utils-parent/flink-test-utils-junit
 java_library(
     name = "flink-core-api",
     srcs = [
@@ -144,5 +147,28 @@ java_library(
     deps = [
         "//flink-annotations",
         "@maven//:com_google_code_findbugs_jsr305",
+    ],
+)
+
+java_test_suite(
+    name = "flink-core-api-tests",
+    srcs = [
+        "src/test/java/org/apache/flink/api/common/SlotSharingGroupTest.java",
+        "src/test/java/org/apache/flink/api/common/watermark/WatermarkDeclarationsTest.java",
+        "src/test/java/org/apache/flink/api/java/tuple/Tuple2Test.java",
+        "src/test/java/org/apache/flink/configuration/MemorySizePrettyPrintingTest.java",
+        "src/test/java/org/apache/flink/configuration/MemorySizeTest.java",
+    ],
+    runner = "junit5",
+    runtime_deps = [
+        "@maven//:org_junit_jupiter_junit_jupiter_engine",
+        "@maven//:org_junit_platform_junit_platform_launcher",
+        "@maven//:org_junit_platform_junit_platform_reporting",
+    ],
+    deps = [
+        ":flink-core-api",
+        "//flink-test-utils-parent/flink-test-utils-junit",
+        "@maven//:org_assertj_assertj_core",
+        "@maven//:org_junit_jupiter_junit_jupiter_api",
     ],
 )

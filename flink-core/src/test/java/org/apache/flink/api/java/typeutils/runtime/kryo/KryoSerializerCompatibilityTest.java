@@ -131,7 +131,7 @@ public class KryoSerializerCompatibilityTest {
                         () -> {
                             try (FileInputStream f =
                                             new FileInputStream(
-                                                    "src/test/resources/type-with-avro-serialized-using-kryo");
+                                                    "flink-core/src/test/resources/type-with-avro-serialized-using-kryo");
                                     DataInputViewStreamWrapper inputView =
                                             new DataInputViewStreamWrapper(f)) {
                                 kryoSerializer.deserialize(inputView);
@@ -158,7 +158,7 @@ public class KryoSerializerCompatibilityTest {
 
             try (FileInputStream f =
                             new FileInputStream(
-                                    "src/test/resources/type-without-avro-serialized-using-kryo");
+                                    "flink-core/src/test/resources/type-without-avro-serialized-using-kryo");
                     DataInputViewStreamWrapper inputView = new DataInputViewStreamWrapper(f)) {
 
                 FakeClass myTestClass = kryoSerializer.deserialize(inputView);

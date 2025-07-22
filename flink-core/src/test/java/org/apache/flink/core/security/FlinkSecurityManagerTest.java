@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.apache.flink.core.security;
 
 import org.apache.flink.configuration.ClusterOptions;
@@ -30,6 +29,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
+import java.io.ByteArrayOutputStream;
 import java.security.Permission;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
@@ -58,151 +58,390 @@ class FlinkSecurityManagerTest {
         System.setSecurityManager(originalSecurityManager);
     }
 
+    // ===== Forked JVM main classes for Bazel-incompatible tests =====
+
+    /** Forked process main for testThrowUserExit. */
+    public static class ThrowUserExitMain {
+        public static void main(String[] args) {
+            FlinkSecurityManager flinkSecurityManager =
+                    new FlinkSecurityManager(
+                            ClusterOptions.UserSystemExitMode.THROW, false);
+            flinkSecurityManager.monitorUserSystemExit();
+            flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+        }
+    }
+
+    /** Forked process main for testToggleUserExit. */
+    public static class ToggleUserExitMain {
+        public static void main(String[] args) {
+            FlinkSecurityManager flinkSecurityManager =
+                    new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.THROW, false);
+            // Should NOT throw before monitoring.
+            try {
+                flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+            } catch (UserSystemExitException e) {
+                System.err.println("Unexpected exception before monitoring: " + e);
+                System.exit(2);
+            }
+
+            flinkSecurityManager.monitorUserSystemExit();
+
+            // Should throw now.
+            try {
+                flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+                System.err.println("Expected exception after monitoring not thrown");
+                System.exit(3);
+            } catch (UserSystemExitException e) {
+                // expected
+            }
+
+            flinkSecurityManager.unmonitorUserSystemExit();
+
+            // Should NOT throw after unmonitor.
+            try {
+                flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+            } catch (UserSystemExitException e) {
+                System.err.println("Unexpected exception after unmonitoring: " + e);
+                System.exit(4);
+            }
+        }
+    }
+
+    /** Forked process main for testPerThreadThrowUserExit. */
+    public static class PerThreadThrowUserExitMain {
+        public static void main(String[] args) throws Exception {
+            final int TEST_EXIT_CODE = 123;
+            FlinkSecurityManager flinkSecurityManager =
+                    new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.THROW, false);
+            ExecutorService executorService = java.util.concurrent.Executors.newSingleThreadExecutor();
+            // Async thread test before enabling monitoring ensures it does not throw
+            CompletableFuture<Void> future =
+                    CompletableFuture.runAsync(
+                            () -> flinkSecurityManager.checkExit(TEST_EXIT_CODE), executorService);
+            try {
+                future.get();
+            } catch (Exception e) {
+                System.err.println("Unexpected exception before monitoring: " + e);
+                System.exit(2);
+            }
+            flinkSecurityManager.monitorUserSystemExit();
+            boolean threw = false;
+            try {
+                flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+            } catch (UserSystemExitException e) {
+                threw = true;
+            }
+            if (!threw) {
+                System.err.println("Expected exception after monitoring not thrown");
+                System.exit(3);
+            }
+            // This threaded exit should be allowed as thread is not spawned while monitor is enabled.
+            future =
+                    CompletableFuture.runAsync(
+                            () -> flinkSecurityManager.checkExit(TEST_EXIT_CODE), executorService);
+            try {
+                future.get();
+            } catch (Exception e) {
+                System.err.println("Unexpected exception after monitoring: " + e);
+                System.exit(4);
+            }
+            executorService.shutdown();
+        }
+    }
+
+    /** Forked process main for testInheritedThrowUserExit. */
+    public static class InheritedThrowUserExitMain {
+        public static void main(String[] args) throws Exception {
+            final int TEST_EXIT_CODE = 123;
+            FlinkSecurityManager flinkSecurityManager =
+                    new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.THROW, false);
+            flinkSecurityManager.monitorUserSystemExit();
+            boolean threw = false;
+            try {
+                flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+            } catch (UserSystemExitException e) {
+                threw = true;
+            }
+            if (!threw) {
+                System.err.println("Expected exception after monitoring not thrown");
+                System.exit(2);
+            }
+            Thread thread = new Thread(() -> {
+                boolean threadThrew = false;
+                try {
+                    flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+                } catch (UserSystemExitException e) {
+                    threadThrew = true;
+                }
+                if (!threadThrew) {
+                    System.err.println("Expected exception not thrown in child thread");
+                    System.exit(3);
+                }
+            });
+            thread.start();
+            thread.join();
+        }
+    }
+
+    /** Forked process main for testLogUserExit. */
+    public static class LogUserExitMain {
+        public static void main(String[] args) {
+            final int TEST_EXIT_CODE = 123;
+            FlinkSecurityManager flinkSecurityManager =
+                    new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.LOG, false);
+            flinkSecurityManager.monitorUserSystemExit();
+            flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+        }
+    }
+
+    /** Forked process main for testThrowConfiguration. */
+    public static class ThrowConfigurationMain {
+        public static void main(String[] args) {
+            final int TEST_EXIT_CODE = 123;
+            Configuration configuration = new Configuration();
+            configuration.set(
+                    ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT, ClusterOptions.UserSystemExitMode.THROW);
+            FlinkSecurityManager flinkSecurityManager =
+                    FlinkSecurityManager.fromConfiguration(configuration);
+
+            if (flinkSecurityManager == null) {
+                System.err.println("Expected non-null FlinkSecurityManager");
+                System.exit(2);
+            }
+            if (flinkSecurityManager.userSystemExitMonitored()) {
+                System.err.println("Expected monitoring to be off by default");
+                System.exit(3);
+            }
+            flinkSecurityManager.monitorUserSystemExit();
+            if (!flinkSecurityManager.userSystemExitMonitored()) {
+                System.err.println("Expected monitoring to be on after monitorUserSystemExit()");
+                System.exit(4);
+            }
+            boolean threw = false;
+            try {
+                flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+            } catch (UserSystemExitException e) {
+                threw = true;
+            }
+            if (!threw) {
+                System.err.println("Expected exception after monitoring not thrown");
+                System.exit(5);
+            }
+            flinkSecurityManager.unmonitorUserSystemExit();
+            if (flinkSecurityManager.userSystemExitMonitored()) {
+                System.err.println("Expected monitoring to be false after unmonitor");
+                System.exit(6);
+            }
+            flinkSecurityManager =
+                    new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.DISABLED, false);
+            flinkSecurityManager.monitorUserSystemExit();
+            if (!flinkSecurityManager.userSystemExitMonitored()) {
+                System.err.println("Expected monitoring to be on after monitorUserSystemExit()");
+                System.exit(7);
+            }
+            try {
+                flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+            } catch (UserSystemExitException e) {
+                System.err.println("Unexpected exception in disabled mode: " + e);
+                System.exit(8);
+            }
+        }
+    }
+
+    /** Forked process main for testLogConfiguration. */
+    public static class LogConfigurationMain {
+        public static void main(String[] args) {
+            final int TEST_EXIT_CODE = 123;
+            Configuration configuration = new Configuration();
+            configuration.set(
+                    ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT, ClusterOptions.UserSystemExitMode.LOG);
+            FlinkSecurityManager flinkSecurityManager =
+                    FlinkSecurityManager.fromConfiguration(configuration);
+            if (flinkSecurityManager == null) {
+                System.err.println("Expected non-null FlinkSecurityManager");
+                System.exit(2);
+            }
+            if (flinkSecurityManager.userSystemExitMonitored()) {
+                System.err.println("Expected monitoring to be off by default");
+                System.exit(3);
+            }
+            flinkSecurityManager.monitorUserSystemExit();
+            if (!flinkSecurityManager.userSystemExitMonitored()) {
+                System.err.println("Expected monitoring to be on after monitorUserSystemExit()");
+                System.exit(4);
+            }
+            try {
+                flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+            } catch (Throwable t) {
+                System.err.println("Unexpected exception in LOG mode: " + t);
+                System.exit(5);
+            }
+            flinkSecurityManager.unmonitorUserSystemExit();
+            if (flinkSecurityManager.userSystemExitMonitored()) {
+                System.err.println("Expected monitoring to be off after unmonitorUserSystemExit()");
+                System.exit(6);
+            }
+        }
+    }
+
+        /** Forked process main for testMultiSecurityManagersWithSetFirstAndUnmonitored. */
+    public static class MultiSecurityManagersWithSetFirstAndUnmonitoredMain {
+        public static void main(String[] args) {
+            final int TEST_EXIT_CODE = 123;
+            Configuration configuration = new Configuration();
+            configuration.set(
+                    ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT, ClusterOptions.UserSystemExitMode.THROW);
+            configuration.set(ClusterOptions.HALT_ON_FATAL_ERROR, false);
+
+            FlinkSecurityManager.setFromConfiguration(configuration);
+
+            TestExitSecurityManager newSecurityManager = new TestExitSecurityManager();
+            System.setSecurityManager(newSecurityManager);
+
+            try {
+                newSecurityManager.checkExit(TEST_EXIT_CODE);
+            } catch (Throwable t) {
+                System.err.println("Unexpected exception in setFirstAndUnmonitored: " + t);
+                System.exit(2);
+            }
+            if (newSecurityManager.getExitStatus() != TEST_EXIT_CODE) {
+                System.err.println("Expected exitStatus to be " + TEST_EXIT_CODE + ", got " + newSecurityManager.getExitStatus());
+                System.exit(3);
+            }
+        }
+    }
+
+    /** Forked process main for testMultiSecurityManagersWithSetLastAndUnmonitored. */
+    public static class MultiSecurityManagersWithSetLastAndUnmonitoredMain {
+        public static void main(String[] args) {
+            final int TEST_EXIT_CODE = 123;
+            Configuration configuration = new Configuration();
+            configuration.set(
+                    ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT, ClusterOptions.UserSystemExitMode.THROW);
+            configuration.set(ClusterOptions.HALT_ON_FATAL_ERROR, false);
+
+            TestExitSecurityManager oldSecurityManager = new TestExitSecurityManager();
+            System.setSecurityManager(oldSecurityManager);
+
+            FlinkSecurityManager.setFromConfiguration(configuration);
+
+            try {
+                System.getSecurityManager().checkExit(TEST_EXIT_CODE);
+            } catch (Throwable t) {
+                System.err.println("Unexpected exception in setLastAndUnmonitored: " + t);
+                System.exit(2);
+            }
+            if (oldSecurityManager.getExitStatus() != TEST_EXIT_CODE) {
+                System.err.println("Expected exitStatus to be " + TEST_EXIT_CODE + ", got " + oldSecurityManager.getExitStatus());
+                System.exit(3);
+            }
+        }
+    }
+    
+    private void runForkedTest(Class<?> mainClass) throws Exception {
+        runForkedTest(mainClass, null);
+    }
+    
+    // Helper for all forked tests
+    private void runForkedTest(Class<?> mainClass, java.util.function.BiConsumer<Integer, String> assertion) throws Exception {
+        ProcessBuilder pb = new ProcessBuilder(
+                System.getProperty("java.home") + "/bin/java",
+                "-cp",
+                System.getProperty("java.class.path"),
+                mainClass.getName()
+        );
+        pb.redirectErrorStream(true);
+        Process process = pb.start();
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (var in = process.getInputStream()) {
+            in.transferTo(baos);
+        }
+        int exitCode = process.waitFor();
+        String output = baos.toString();
+        if (assertion != null) {
+            assertion.accept(exitCode, output);
+        } else {
+        assertThat(exitCode)
+            .withFailMessage("Forked JVM for %s failed with exit code %d and output:\n%s",
+                    mainClass.getSimpleName(), exitCode, output)
+            .isEqualTo(0);
+        }
+    }
+
+    // ====== TESTS ======
+
     @Test
-    void testThrowUserExit() {
-        assertThatThrownBy(
-                        () -> {
-                            FlinkSecurityManager flinkSecurityManager =
-                                    new FlinkSecurityManager(
-                                            ClusterOptions.UserSystemExitMode.THROW, false);
-                            flinkSecurityManager.monitorUserSystemExit();
-                            flinkSecurityManager.checkExit(TEST_EXIT_CODE);
-                        })
-                .isInstanceOf(UserSystemExitException.class);
+    void testThrowUserExit() throws Exception {
+        runForkedTest(ThrowUserExitMain.class, (exitCode, output) -> {
+                assertThat(
+                           output.contains("UserSystemExitException")
+                ).isTrue();
+                assertThat(exitCode).isNotEqualTo(0);
+        });
     }
 
     @Test
-    void testToggleUserExit() {
-        FlinkSecurityManager flinkSecurityManager =
-                new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.THROW, false);
-        flinkSecurityManager.checkExit(TEST_EXIT_CODE);
-        flinkSecurityManager.monitorUserSystemExit();
-        assertThatThrownBy(() -> flinkSecurityManager.checkExit(TEST_EXIT_CODE))
-                .isInstanceOf(UserSystemExitException.class);
-        flinkSecurityManager.unmonitorUserSystemExit();
-        flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+    void testToggleUserExit() throws Exception {
+        runForkedTest(ToggleUserExitMain.class);
     }
 
     @Test
     void testPerThreadThrowUserExit() throws Exception {
-        FlinkSecurityManager flinkSecurityManager =
-                new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.THROW, false);
-        ExecutorService executorService = EXECUTOR_RESOURCE.getExecutor();
-        // Async thread test before enabling monitoring ensures it does not throw while prestarting
-        // worker thread, which is to be unmonitored and tested after enabling monitoring enabled.
-        CompletableFuture<Void> future =
-                CompletableFuture.runAsync(
-                        () -> flinkSecurityManager.checkExit(TEST_EXIT_CODE), executorService);
-        future.get();
-        flinkSecurityManager.monitorUserSystemExit();
-        assertThatThrownBy(() -> flinkSecurityManager.checkExit(TEST_EXIT_CODE))
-                .isInstanceOf(UserSystemExitException.class);
-        // This threaded exit should be allowed as thread is not spawned while monitor is enabled.
-        future =
-                CompletableFuture.runAsync(
-                        () -> flinkSecurityManager.checkExit(TEST_EXIT_CODE), executorService);
-        future.get();
+        runForkedTest(PerThreadThrowUserExitMain.class);
     }
 
     @Test
     void testInheritedThrowUserExit() throws Exception {
-        FlinkSecurityManager flinkSecurityManager =
-                new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.THROW, false);
-        flinkSecurityManager.monitorUserSystemExit();
-        assertThatThrownBy(() -> flinkSecurityManager.checkExit(TEST_EXIT_CODE))
-                .isInstanceOf(UserSystemExitException.class);
-        CheckedThread thread =
-                new CheckedThread() {
-                    @Override
-                    public void go() {
-                        assertThatThrownBy(() -> flinkSecurityManager.checkExit(TEST_EXIT_CODE))
-                                .isInstanceOf(UserSystemExitException.class);
-                    }
-                };
-        thread.start();
-        thread.sync();
+        runForkedTest(InheritedThrowUserExitMain.class);
     }
 
     @Test
-    void testLogUserExit() {
-        // Log mode enables monitor but only logging allowing exit, hence not expecting exception.
-        // NOTE - Do not specifically test warning logging.
-        FlinkSecurityManager flinkSecurityManager =
-                new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.LOG, false);
-        flinkSecurityManager.monitorUserSystemExit();
-        flinkSecurityManager.checkExit(TEST_EXIT_CODE);
+    void testLogUserExit() throws Exception {
+        runForkedTest(LogUserExitMain.class);
     }
+
+    @Test
+    void testThrowConfiguration() throws Exception {
+        runForkedTest(ThrowConfigurationMain.class);
+    }
+
+    @Test
+    void testLogConfiguration() throws Exception {
+        runForkedTest(LogConfigurationMain.class);
+    }
+
+    @Test
+    void testMultiSecurityManagersWithSetFirstAndUnmonitored() throws Exception {
+        runForkedTest(MultiSecurityManagersWithSetFirstAndUnmonitoredMain.class);
+    }
+
+    @Test
+    void testMultiSecurityManagersWithSetLastAndUnmonitored() throws Exception {
+        runForkedTest(MultiSecurityManagersWithSetLastAndUnmonitoredMain.class);
+    }
+
+    // ====== Tests that do not require forked JVM ======
 
     @Test
     void testDisabledConfiguration() {
-        // Default case (no provided option) - allowing everything, so null security manager is
-        // expected.
         Configuration configuration = new Configuration();
         FlinkSecurityManager flinkSecurityManager =
                 FlinkSecurityManager.fromConfiguration(configuration);
         assertThat(flinkSecurityManager).isNull();
 
-        // Disabled case (same as default)
         configuration.set(
                 ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT,
                 ClusterOptions.UserSystemExitMode.DISABLED);
         flinkSecurityManager = FlinkSecurityManager.fromConfiguration(configuration);
         assertThat(flinkSecurityManager).isNull();
 
-        // No halt (same as default)
         configuration.set(ClusterOptions.HALT_ON_FATAL_ERROR, false);
         flinkSecurityManager = FlinkSecurityManager.fromConfiguration(configuration);
         assertThat(flinkSecurityManager).isNull();
     }
 
     @Test
-    void testLogConfiguration() {
-        // Enabled - log case (logging as warning but allowing exit)
-        Configuration configuration = new Configuration();
-        configuration.set(
-                ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT, ClusterOptions.UserSystemExitMode.LOG);
-        FlinkSecurityManager flinkSecurityManager =
-                FlinkSecurityManager.fromConfiguration(configuration);
-        assertThat(flinkSecurityManager).isNotNull();
-        assertThat(flinkSecurityManager.userSystemExitMonitored()).isFalse();
-        flinkSecurityManager.monitorUserSystemExit();
-        assertThat(flinkSecurityManager.userSystemExitMonitored()).isTrue();
-        flinkSecurityManager.checkExit(TEST_EXIT_CODE);
-        flinkSecurityManager.unmonitorUserSystemExit();
-        assertThat(flinkSecurityManager.userSystemExitMonitored()).isFalse();
-    }
-
-    @Test
-    void testThrowConfiguration() {
-        // Enabled - throw case (disallowing by throwing exception)
-        Configuration configuration = new Configuration();
-        configuration.set(
-                ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT, ClusterOptions.UserSystemExitMode.THROW);
-        FlinkSecurityManager flinkSecurityManager =
-                FlinkSecurityManager.fromConfiguration(configuration);
-        assertThat(flinkSecurityManager).isNotNull();
-        assertThat(flinkSecurityManager.userSystemExitMonitored()).isFalse();
-        flinkSecurityManager.monitorUserSystemExit();
-        assertThat(flinkSecurityManager.userSystemExitMonitored()).isTrue();
-        FlinkSecurityManager finalFlinkSecurityManager = flinkSecurityManager;
-        assertThatThrownBy(() -> finalFlinkSecurityManager.checkExit(TEST_EXIT_CODE))
-                .isInstanceOf(UserSystemExitException.class);
-        flinkSecurityManager.unmonitorUserSystemExit();
-        assertThat(flinkSecurityManager.userSystemExitMonitored()).isFalse();
-
-        // Test for disabled test to check if exit is still allowed (fromConfiguration gives null
-        // since currently
-        // there is only one option to have a valid security manager, so test with constructor).
-        flinkSecurityManager =
-                new FlinkSecurityManager(ClusterOptions.UserSystemExitMode.DISABLED, false);
-        flinkSecurityManager.monitorUserSystemExit();
-        assertThat(flinkSecurityManager.userSystemExitMonitored()).isTrue();
-        flinkSecurityManager.checkExit(TEST_EXIT_CODE);
-    }
-
-    @Test
     void testHaltConfiguration() {
-        // Halt as forceful shutdown replacing graceful system exit
         Configuration configuration = new Configuration();
         configuration.set(ClusterOptions.HALT_ON_FATAL_ERROR, true);
         FlinkSecurityManager flinkSecurityManager =
@@ -223,7 +462,6 @@ class FlinkSecurityManagerTest {
 
     @Test
     void testExistingSecurityManagerRespected() {
-        // Don't set the following security manager directly to system, which makes test hang.
         SecurityManager originalSecurityManager =
                 new SecurityManager() {
                     @Override
@@ -257,7 +495,6 @@ class FlinkSecurityManagerTest {
                             try {
                                 throw new SecurityException("not allowed");
                             } finally {
-                                // Allow removing this manager again
                                 fired = true;
                             }
                         }
@@ -307,41 +544,8 @@ class FlinkSecurityManagerTest {
         assertThat(oldSecurityManager.getExitStatus()).isNull();
     }
 
-    @Test
-    void testMultiSecurityManagersWithSetFirstAndUnmonitored() {
-        Configuration configuration = new Configuration();
-
-        configuration.set(
-                ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT, ClusterOptions.UserSystemExitMode.THROW);
-        configuration.set(ClusterOptions.HALT_ON_FATAL_ERROR, false);
-
-        FlinkSecurityManager.setFromConfiguration(configuration);
-
-        TestExitSecurityManager newSecurityManager = new TestExitSecurityManager();
-        System.setSecurityManager(newSecurityManager);
-
-        newSecurityManager.checkExit(TEST_EXIT_CODE);
-        assertThat(newSecurityManager.getExitStatus()).isEqualTo(TEST_EXIT_CODE);
-    }
-
-    @Test
-    void testMultiSecurityManagersWithSetLastAndUnmonitored() {
-        Configuration configuration = new Configuration();
-
-        configuration.set(
-                ClusterOptions.INTERCEPT_USER_SYSTEM_EXIT, ClusterOptions.UserSystemExitMode.THROW);
-        configuration.set(ClusterOptions.HALT_ON_FATAL_ERROR, false);
-
-        TestExitSecurityManager oldSecurityManager = new TestExitSecurityManager();
-        System.setSecurityManager(oldSecurityManager);
-
-        FlinkSecurityManager.setFromConfiguration(configuration);
-
-        System.getSecurityManager().checkExit(TEST_EXIT_CODE);
-        assertThat(oldSecurityManager.getExitStatus()).isEqualTo(TEST_EXIT_CODE);
-    }
-
-    private class TestExitSecurityManager extends SecurityManager {
+    // ====== TestExitSecurityManager helper ======
+    private static class TestExitSecurityManager extends SecurityManager {
         private final SecurityManager originalSecurityManager;
         private Integer exitStatus;
 
@@ -358,7 +562,8 @@ class FlinkSecurityManagerTest {
         }
 
         @Override
-        public void checkPermission(Permission perm) {}
+        public void checkPermission(Permission perm) {
+        }
 
         public Integer getExitStatus() {
             return exitStatus;

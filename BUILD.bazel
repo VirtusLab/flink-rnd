@@ -13,11 +13,9 @@ load("@bazel_gazelle//:def.bzl", "DEFAULT_LANGUAGES", "gazelle", "gazelle_binary
 # `-- //flink-core/src/main/java/org/apache/flink/util:util (3723722276aac1314320ca9a9fb2a278d80e4eb3b422da8939e984231a537159)
 # ERROR: Analysis of target '//flink-core/src/main/java/org/apache/flink/api/common/accumulators:accumulators' failed; build aborted
 
-# gazelle:exclude flink-architecture-tests/**
 # gazelle:exclude flink-clients/**
 # gazelle:exclude flink-connectors/**
 # gazelle:exclude flink-container/**
-
 # gazelle:exclude flink-datastream/**
 # gazelle:exclude flink-datastream-api/**
 # gazelle:exclude flink-dist/**
@@ -44,26 +42,30 @@ load("@bazel_gazelle//:def.bzl", "DEFAULT_LANGUAGES", "gazelle", "gazelle_binary
 # gazelle:exclude flink-table/**
 # gazelle:exclude flink-tests/**
 # gazelle:exclude flink-tests-java17/**
-# gazelle:exclude flink-test-utils-parent/**
 # gazelle:exclude flink-walkthroughs/**
 # gazelle:exclude flink-yarn/**
 # gazelle:exclude flink-yarn-tests/**
 # gazelle:exclude tools/**
+# gazelle:exclude flink-test-utils-parent/flink-test-utils/**
+# gazelle:exclude flink-test-utils-parent/flink-clients-test-utils/**
+# gazelle:exclude flink-test-utils-parent/flink-connector-test-utils/**
+# gazelle:exclude flink-test-utils-parent/flink-table-filesystem-test-utils/**
+# gazelle:exclude flink-architecture-tests/flink-architecture-tests-production/**
 
 # TESTS ARE EXCLUDED
-# gazelle:exclude flink-metrics/**/test/**
-# gazelle:exclude flink-core/**/test/**
-# gazelle:exclude flink-core-api/**/test/**
 
-# THOSE ARE DONE:
-
+# THOSE ARE ~DONE:
 # gazelle:exclude flink-core/**
+# gazelle:exclude flink-core/**/test/**
 # gazelle:exclude flink-metrics/**
 # gazelle:exclude flink-annotations/**
 # gazelle:exclude flink-core-api/**
+# gazelle:exclude flink-core-api/**/test/**
+# gazelle:exclude flink-test-utils-parent/flink-test-utils-junit/**
+# gazelle:exclude flink-test-utils-parent/flink-migration-test-utils/**
+# gazelle:exclude flink-architecture-tests/flink-architecture-tests-base/**
+# gazelle:exclude flink-architecture-tests/flink-architecture-tests-test/**
 gazelle(
-    # gazelle:resolve java javax.annotation @maven//:com_google_code_findbugs_jsr305
-    # gazelle:resolve java io.prometheus.client.exporter @maven//:io_prometheus_simpleclient_httpserver
     name = "gazelle",
     gazelle = ":gazelle_bin",
 )

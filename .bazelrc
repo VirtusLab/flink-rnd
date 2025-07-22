@@ -3,3 +3,13 @@ build --javacopt=-Xep:GuardedBy:OFF
 build --javacopt=-Xep:ComparableType:OFF
 build --javacopt=-Xep:GetClassOnClass:OFF
 build --javacopt=-Xep:DoubleBraceInitialization:OFF
+build --javacopt=-Xep:UnicodeInCode:OFF
+build --javacopt=-Xep:BanJNDI:OFF
+build --javacopt=-Xep:ArrayHashCode:OFF
+build --javacopt=-Xep:SelfAssertion:OFF
+
+# fix for lombok error when compiling header jars:
+build --nojava_header_compilation
+
+build --java_runtime_version=remotejdk_17
+test --java_runtime_version=remotejdk_17

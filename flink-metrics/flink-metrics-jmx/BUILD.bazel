@@ -1,6 +1,8 @@
 load("@rules_java//java:defs.bzl", "java_library")
 
 # gazelle:resolve java org.apache.flink.configuration //flink-core
+# gazelle:resolve java org.apache.flink.api.common.time //flink-core
+# gazelle:resolve java org.apache.flink.api.common //flink-core
 # gazelle:resolve java org.apache.flink.management.jmx //flink-core
 # gazelle:resolve java javax.annotation @maven//:com_google_code_findbugs_jsr305
 # gazelle:java_module_granularity module

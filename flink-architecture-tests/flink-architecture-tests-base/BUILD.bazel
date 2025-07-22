@@ -1,0 +1,35 @@
+load("@contrib_rules_jvm//java:defs.bzl", "java_test_suite")
+load("@rules_java//java:defs.bzl", "java_library")
+load("@rules_java//java:defs.bzl", "java_test")
+
+# gazelle:java_module_granularity module
+java_library(
+    name = "flink-architecture-tests-base",
+    srcs = [
+        "src/main/java/org/apache/flink/architecture/common/Conditions.java",
+        "src/main/java/org/apache/flink/architecture/common/GivenJavaClasses.java",
+        "src/main/java/org/apache/flink/architecture/common/ImportOptions.java",
+        "src/main/java/org/apache/flink/architecture/common/JavaFieldPredicates.java",
+        "src/main/java/org/apache/flink/architecture/common/Predicates.java",
+        "src/main/java/org/apache/flink/architecture/common/SourcePredicates.java",
+    ],
+    visibility = ["//:__subpackages__"],
+    exports = ["@maven//:com_tngtech_archunit_archunit"],
+    deps = ["@maven//:com_tngtech_archunit_archunit"],
+)
+
+java_test_suite(
+    name = "flink-architecture-tests-base-tests",
+    srcs = ["src/test/java/org/apache/flink/PredicatesTest.java"],
+    runner = "junit5",
+    runtime_deps = [
+        "@maven//:org_junit_jupiter_junit_jupiter_engine",
+        "@maven//:org_junit_platform_junit_platform_launcher",
+        "@maven//:org_junit_platform_junit_platform_reporting",
+    ],
+    deps = [
+        ":flink-architecture-tests-base",
+        "@maven//:org_assertj_assertj_core",
+        "@maven//:org_junit_jupiter_junit_jupiter_api",
+    ],
+)

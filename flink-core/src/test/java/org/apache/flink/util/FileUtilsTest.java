@@ -67,8 +67,7 @@ public class FileUtilsTest {
     @Test
     void testReadAllBytes() throws Exception {
 
-        File tempFile =
-            TempDirUtils.newFolder(Paths.get(System.getProperty("user.dir")));
+        File tempFile = TempDirUtils.newFolder(Paths.get(System.getProperty("user.dir")));
 
         final int fileSize = 1024;
         final String testFilePath =

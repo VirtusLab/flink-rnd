@@ -34,6 +34,8 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -127,11 +129,19 @@ public class KryoSerializerCompatibilityTest {
         KryoSerializer<FakeAvroClass> kryoSerializer =
                 new KryoSerializer<>(FakeAvroClass.class, serializerConfigImpl);
 
+        String pathPrefix = "";
+        if (Files.exists(Paths.get("flink-core/"))) {
+            pathPrefix = "flink-core/";
+        }
+
+        final String final_pathPrefix = pathPrefix;
+
         assertThatThrownBy(
                         () -> {
                             try (FileInputStream f =
                                             new FileInputStream(
-                                                    "flink-core/src/test/resources/type-with-avro-serialized-using-kryo");
+                                                    final_pathPrefix
+                                                            + "src/test/resources/type-with-avro-serialized-using-kryo");
                                     DataInputViewStreamWrapper inputView =
                                             new DataInputViewStreamWrapper(f)) {
                                 kryoSerializer.deserialize(inputView);
@@ -156,9 +166,17 @@ public class KryoSerializerCompatibilityTest {
             KryoSerializer<FakeClass> kryoSerializer =
                     new KryoSerializer<>(FakeClass.class, serializerConfigImpl);
 
+            String pathPrefix = "";
+            if (Files.exists(Paths.get("flink-core/"))) {
+                pathPrefix = "flink-core/";
+            }
+
+            final String final_pathPrefix = pathPrefix;
+
             try (FileInputStream f =
                             new FileInputStream(
-                                    "flink-core/src/test/resources/type-without-avro-serialized-using-kryo");
+                                    final_pathPrefix
+                                            + "src/test/resources/type-without-avro-serialized-using-kryo");
                     DataInputViewStreamWrapper inputView = new DataInputViewStreamWrapper(f)) {
 
                 FakeClass myTestClass = kryoSerializer.deserialize(inputView);

@@ -468,11 +468,19 @@ public abstract class TypeSerializerUpgradeTestBase<PreviousElementT, UpgradedEl
     /** Paths to use during snapshot generation, which should only use the CURRENT_VERSION. */
     private String getGenerateResourceDirectory(
             TestSpecification<PreviousElementT, UpgradedElementT> testSpecification) {
-        return System.getProperty("user.dir")
-                + "/src/test/resources/"
-                + testSpecification.name
-                + "-"
-                + testSpecification.flinkVersion;
+        if (Files.exists(Paths.get(System.getProperty("user.dir") + "/flink-core"))) {
+            return System.getProperty("user.dir")
+                    + "/flink-core/src/test/resources/"
+                    + testSpecification.name
+                    + "-"
+                    + testSpecification.flinkVersion;
+        } else {
+            return System.getProperty("user.dir")
+                    + "/src/test/resources/"
+                    + testSpecification.name
+                    + "-"
+                    + testSpecification.flinkVersion;
+        }
     }
 
     private Path getSerializerSnapshotFilePath(
@@ -487,11 +495,19 @@ public abstract class TypeSerializerUpgradeTestBase<PreviousElementT, UpgradedEl
 
     private String getTestResourceDirectory(
             TestSpecification<PreviousElementT, UpgradedElementT> testSpecification) {
-        return System.getProperty("user.dir")
-                + "/flink-core/src/test/resources/"
-                + testSpecification.name
-                + "-"
-                + testSpecification.flinkVersion;
+        if (Files.exists(Paths.get(System.getProperty("user.dir") + "/flink-core"))) {
+            return System.getProperty("user.dir")
+                    + "/flink-core/src/test/resources/"
+                    + testSpecification.name
+                    + "-"
+                    + testSpecification.flinkVersion;
+        } else {
+            return System.getProperty("user.dir")
+                    + "/src/test/resources/"
+                    + testSpecification.name
+                    + "-"
+                    + testSpecification.flinkVersion;
+        }
     }
 
     private TypeSerializerSnapshot<UpgradedElementT> snapshotUnderTest(

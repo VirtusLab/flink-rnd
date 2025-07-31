@@ -70,3 +70,4 @@ tools/japicmp-output
 /docs/.hugo_build.lock
 bazel-*
 .ijwb/
+junit*/

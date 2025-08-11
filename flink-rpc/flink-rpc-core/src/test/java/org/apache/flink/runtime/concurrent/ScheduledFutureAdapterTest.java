@@ -72,6 +72,7 @@ class ScheduledFutureAdapterTest {
     }
 
     @Test
+    @SuppressWarnings("SelfComparison")
     void testCompareToEqualsHashCode() {
 
         assertThat(objectUnderTest.compareTo(objectUnderTest)).isEqualTo(0);

@@ -31,11 +31,14 @@ import org.apache.flink.streaming.api.functions.sink.filesystem.OutputStreamBase
 import org.apache.flink.streaming.api.functions.sink.filesystem.OutputStreamBasedPartFileWriter.OutputStreamBasedPendingFileRecoverable;
 import org.apache.flink.streaming.api.functions.sink.filesystem.OutputStreamBasedPartFileWriter.OutputStreamBasedPendingFileRecoverableSerializer;
 
+import org.apache.commons.io.FileUtils;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -56,6 +59,22 @@ public class OutputStreamBasedPartFileRecoverableMigrationTest {
     static Stream<Integer> previousVersions() {
         return Stream.of(1);
     }
+
+    @BeforeEach
+    void setupTestEnvironment() throws IOException {
+        if (System.getenv("BAZEL_TEST") != null) {
+            File sourceResourcesPath =
+                    Paths.get("flink-connectors/flink-file-sink-common/src/test/resources")
+                            .toFile();
+            File targetResourcesPath = Paths.get("src/test/resources").toFile();
+
+            if (sourceResourcesPath.exists() && !targetResourcesPath.exists()) {
+                FileUtils.copyDirectory(sourceResourcesPath, targetResourcesPath);
+            }
+        }
+    }
+
+    // Spotless + validators
 
     private static final String IN_PROGRESS_CONTENT = "writing";
     private static final String PENDING_CONTENT = "wrote";

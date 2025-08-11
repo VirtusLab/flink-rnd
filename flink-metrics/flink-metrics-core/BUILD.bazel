@@ -55,3 +55,17 @@ java_library(
         "@maven//:org_slf4j_slf4j_api",
     ],
 )
+
+java_library(
+    name = "tests_lib",
+    srcs = glob(["src/test/java/**/*.java"]),
+    resources = glob(["src/test/resources/**/*"]),
+    deps = [
+        ":flink-metrics-core",
+        "@maven//:org_junit_jupiter_junit_jupiter_api",
+        "@maven//:org_assertj_assertj_core",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+    visibility = ["//visibility:public"],
+)
+

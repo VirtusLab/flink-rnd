@@ -45,11 +45,12 @@ class DescriptiveStatisticsHistogramTest extends AbstractHistogramTest {
     /** Tests our workaround for https://issues.apache.org/jira/browse/MATH-1642. */
     @Test
     void testSerialization() throws Exception {
+        final ClassLoader classLoader = getClass().getClassLoader();
         testDuplication(
                 original -> {
                     final byte[] bytes = InstantiationUtil.serializeObject(original);
                     return (DescriptiveStatisticsHistogramStatistics.CommonMetricsSnapshot)
-                            InstantiationUtil.deserializeObject(bytes, getClass().getClassLoader());
+                            InstantiationUtil.deserializeObject(bytes, classLoader);
                 });
     }
 

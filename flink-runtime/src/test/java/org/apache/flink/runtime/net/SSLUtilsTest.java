@@ -58,10 +58,44 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /** Tests for the {@link SSLUtils}. */
 public class SSLUtilsTest {
 
-    private static final String TRUST_STORE_PATH =
-            checkNotNull(SSLUtilsTest.class.getResource("/local127.truststore")).getFile();
-    private static final String KEY_STORE_PATH =
-            checkNotNull(SSLUtilsTest.class.getResource("/local127.keystore")).getFile();
+    private static final String TRUST_STORE_PATH = getTrustStorePath();
+    private static final String KEY_STORE_PATH = getKeyStorePath();
+    
+    private static String getTrustStorePath() {
+        return getResourceFilePath("/local127.truststore");
+    }
+    
+    private static String getKeyStorePath() {
+        return getResourceFilePath("/local127.keystore");
+    }
+    
+    private static String getResourceFilePath(String resourceName) {
+        if (System.getenv("BAZEL_TEST") != null) {
+            // Running under Bazel, copy resource to temporary file
+            try {
+                java.io.InputStream resourceStream = SSLUtilsTest.class.getResourceAsStream(resourceName);
+                if (resourceStream == null) {
+                    throw new RuntimeException("Resource not found: " + resourceName);
+                }
+                
+                // Create a valid file suffix from the resource name (removing leading slash)
+                String suffix = resourceName.startsWith("/") ? resourceName.substring(1) : resourceName;
+                suffix = suffix.replace("/", "_"); // Replace any remaining slashes
+                
+                java.nio.file.Path tempFile = java.nio.file.Files.createTempFile("ssl_test_", "_" + suffix);
+                java.nio.file.Files.copy(resourceStream, tempFile, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                tempFile.toFile().deleteOnExit();
+                resourceStream.close();
+                
+                return tempFile.toString();
+            } catch (java.io.IOException e) {
+                throw new RuntimeException("Failed to create temporary file for " + resourceName, e);
+            }
+        } else {
+            // Running under Maven or other environment, use direct file path
+            return checkNotNull(SSLUtilsTest.class.getResource(resourceName)).getFile();
+        }
+    }
 
     private static final String TRUST_STORE_PASSWORD = "password";
     private static final String KEY_STORE_PASSWORD = "password";

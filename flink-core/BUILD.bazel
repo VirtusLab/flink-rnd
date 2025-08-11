@@ -1065,6 +1065,10 @@ java_library(
         "@maven//:org_slf4j_slf4j_api",
         "@maven//:org_snakeyaml_snakeyaml_engine",
     ],
+    visibility = [
+        "//:__subpackages__",
+        "//flink-test-utils-parent/flink-test-utils:__pkg__",
+    ],
 )
 
 java_test_suite(

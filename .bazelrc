@@ -13,3 +13,5 @@ build --nojava_header_compilation
 
 build --java_runtime_version=remotejdk_17
 test --java_runtime_version=remotejdk_17
+
+build --incompatible_strict_action_env

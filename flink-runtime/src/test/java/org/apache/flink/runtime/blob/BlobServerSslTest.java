@@ -20,6 +20,7 @@ package org.apache.flink.runtime.blob;
 
 import org.apache.flink.configuration.Configuration;
 import org.apache.flink.configuration.SecurityOptions;
+import org.apache.flink.runtime.net.SSLUtilsTest;
 
 import org.junit.jupiter.api.Test;
 
@@ -33,19 +34,7 @@ class BlobServerSslTest {
 
     @Test
     void testFailedToInitWithTwoProtocolsSet() {
-        final Configuration config = new Configuration();
-
-        config.set(SecurityOptions.SSL_INTERNAL_ENABLED, true);
-        config.set(
-                SecurityOptions.SSL_KEYSTORE,
-                getClass().getResource("/local127.keystore").getPath());
-        config.set(SecurityOptions.SSL_KEYSTORE_PASSWORD, "password");
-        config.set(SecurityOptions.SSL_KEY_PASSWORD, "password");
-        config.set(
-                SecurityOptions.SSL_TRUSTSTORE,
-                getClass().getResource("/local127.truststore").getPath());
-
-        config.set(SecurityOptions.SSL_TRUSTSTORE_PASSWORD, "password");
+        final Configuration config = SSLUtilsTest.createInternalSslConfigWithKeyAndTrustStores("JDK");
         config.set(SecurityOptions.SSL_ALGORITHMS, "TLSv1,TLSv1.1");
 
         assertThatThrownBy(() -> new BlobServer(config, new File("foobar"), new VoidBlobStore()))

@@ -1,0 +1,19 @@
+[general]
+project_name = "flink"
+module_name = "flink-core"
+
+project_dir = ""
+
+[maven]
+flags = [
+  "-Drat.skip=true",
+]
+
+[bazel]
+module_dir = "flink-core"
+flags = [
+
+]
+
+[environment.variables]
+JAVA_HOME = "/mnt/work/install/toolkits/java/jdk-17.0.2/"
